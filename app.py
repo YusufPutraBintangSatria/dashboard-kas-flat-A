@@ -15,6 +15,9 @@ with st.spinner("Sedang merekap data keuangan..."):
     
     # Buka Kunci dari Brankas Rahasia Streamlit
     kredensial_dict = json.loads(st.secrets["kredensial_gcp"])
+    # --- BARIS SAKTI: Paksa benerin format private_key ---
+    kredensial_dict["private_key"] = kredensial_dict["private_key"].replace('\\n', '\n')
+    # ---------------------------------------------------
     creds = ServiceAccountCredentials.from_json_keyfile_dict(kredensial_dict, scope)
     client = gspread.authorize(creds)
 
